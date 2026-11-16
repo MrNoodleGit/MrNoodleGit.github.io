@@ -9,6 +9,7 @@ Open work for ramour.org. Tick items off (or delete them) when done, and add new
 - [ ] Try the homepage on a phone and say whether scrolling is still jumpy. If it is: which phone and browser, and what you see (nav bar appearing and disappearing, content shifting, or choppy scrolling).
 - [ ] After the first image is added to `media/art-gallery/`, check that its "Build altar gallery" run succeeds. If it can't push, set Settings → Actions → General → Workflow permissions to "Read and write".
 - [ ] Review the first Dependabot pull requests when they appear (weekly).
+- [ ] The Room (`room.html`): confirm the title ("The Room" was a guess), the alt text, and the song in the player (it couldn't be checked from the build machine). Decide whether to link it from the homepage, the menu or the Altar; it is reachable only at ramour.org/room.html for now.
 
 ## Security patches
 

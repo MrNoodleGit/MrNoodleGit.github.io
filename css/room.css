@@ -1,0 +1,91 @@
+/* ============================================================
+   The Room — a single painting with its song underneath.
+   Relies on :root variables + base styles from style.css
+   ============================================================ */
+
+.room {
+  background:
+    radial-gradient(90% 60% at 50% 35%, rgba(120, 22, 10, 0.18), transparent 70%),
+    #050202;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* ---------- back link ---------- */
+
+.room-back {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  padding: 1.25rem var(--pad);
+  background: linear-gradient(to bottom, rgba(5, 2, 2, 0.85), transparent);
+}
+
+.room-back a {
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
+  color: var(--zima);
+  font-size: 0.95rem;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.room-back a::before { content: "← "; }
+
+.room-back a:hover {
+  color: #d6f7ff;
+  text-shadow: 0 0 18px rgba(91, 194, 231, 0.55);
+}
+
+/* ---------- layout ---------- */
+
+.room-main {
+  /* fit the whole painting on screen (it is 3:4), never wider than 34rem */
+  width: min(100% - 2 * var(--pad), 34rem, (100vh - 9rem) * 0.75);
+  width: min(100% - 2 * var(--pad), 34rem, (100svh - 9rem) * 0.75);
+  margin: 0 auto;
+  padding: 4.5rem 0 clamp(2.5rem, 8vh, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.room-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- painting ---------- */
+
+.room-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow:
+    0 0 60px 6px rgba(150, 30, 12, 0.22),
+    0 24px 48px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- song ---------- */
+
+.room-song {
+  min-height: 152px; /* reserve the player's height so nothing shifts */
+}
+
+.room-song iframe {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* ---------- phones: the painting runs edge to edge ---------- */
+
+@media (max-width: 40rem) {
+  .room-main { width: 100%; }
+  .room-art img { box-shadow: none; }
+  .room-song { padding: 0 var(--pad); }
+}

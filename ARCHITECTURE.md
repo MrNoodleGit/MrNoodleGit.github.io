@@ -1,6 +1,6 @@
 # ramour.org — architecture, technology and features
 
-**Last updated:** 2026-10-11 · **Status:** live on GitHub Pages; Cloudflare move prepared but not started
+**Last updated:** 2026-11-16 · **Status:** live on GitHub Pages; Cloudflare move prepared but not started
 
 > Keep this file current. Change it in the same commit as the change it describes (rules at the end). Open work lives in `TODO.md`; standards and the review checklist live in `CLAUDE.md`.
 
@@ -24,6 +24,7 @@ People who arrive from a link, a social profile, or the QR code on Ra's business
 | **Music** | A live "On air / Last played" band showing what Ra is listening to on Spotify, a 1:45 preview of a Waking Up piece, and a curated list of recommended tracks and playlists with built-in players |
 | **Waking Up · en español** | 14 days of Spanish guided meditations and lessons (28 audio sessions) with a built-in player |
 | **Rare Retreats** | A "coming soon" page with an email sign-up (a Substack form) |
+| **The Room** | A single painting (a dark red room, an empty chair facing two screens) with its song in a Spotify player underneath. Not linked from the menu yet |
 | **Hello** | A one-screen contact card with social links and a QR code, the page the business card points to |
 
 ### How the owner updates it without a developer
@@ -102,7 +103,7 @@ People who arrive from a link, a social profile, or the QR code on Ra's business
 
 ```
 /                      HTML pages (index, gallery, writing, music, waking-up,
-                       rare-retreats, hello_world, 404)
+                       rare-retreats, room, hello_world, 404)
 CLAUDE.md              standards and review checklist for AI-assisted work
 TODO.md                open work
 ARCHITECTURE.md        this file
@@ -123,6 +124,7 @@ media/
   art-gallery.json     image list + sizes   ┘ (never edit by hand)
   dancing|martial-arts|meditation  .mp4 (1080p) · -720.mp4 (phones) · .webp poster
   soul-city-art-portrait*.webp     homepage portrait, three sizes
+  room/                The Room painting (WebP, 1086 px and 720 px)
   waking-up/           covers, 14 meditations + 14 lessons (MP3), 1:45 preview
   hello/               business-card page assets and print files
   logos/               organization logos (only wakingup.png is used; the rest belonged to the removed Work section)
@@ -188,6 +190,9 @@ Builds 14 "days" in the browser, each with a meditation and a lesson (28 MP3s: 1
 
 ### Rare Retreats — `rare-retreats.html`
 CSS: `style.css`, `rare-retreats.css`. A framed painting with a glowing halo and a "Coming soon" label, and Substack's embedded sign-up form. No JavaScript.
+
+### The Room — `room.html`
+CSS: `style.css`, `room.css`. No JavaScript. One painting (`media/room/`, WebP at 1086 and 720 px, preloaded as the page's largest paint, with `width`/`height` set) sized so the whole picture fits the screen on desktop and runs edge to edge on phones, then a Spotify track player (152 px, height reserved so nothing shifts). Uses the existing `frame-src https://open.spotify.com`, so the CSP is unchanged. Not linked from the homepage or menu yet.
 
 ### Hello — `hello_world.html`
 CSS: `hello.css`. A single card: portrait, name, title, five social links, and a QR code that points back to the page. The physical business card is designed in `media/hello/print/card.html` and rendered to PDF/PNG by `scripts/render-card.mjs` (Playwright, run by hand).

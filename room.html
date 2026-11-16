@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content Security Policy: which sites this page may load things
+         from. Keep identical on every page (and in _headers). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://i.scdn.co; media-src 'self' blob:; connect-src 'self' https://ra-mour-radio.ronald1andres2.workers.dev; frame-src https://open.spotify.com https://ramour.substack.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <title>Ra Mour — The Room</title>
+    <meta
+      name="description"
+      content="A painting by Ra Mour: a dark room glowing red, an empty chair facing two screens, with a song to listen to alongside it."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" as="image" href="media/room/room.webp" imagesrcset="media/room/room-720.webp 720w, media/room/room.webp 1086w" imagesizes="(max-width: 40rem) 100vw, 34rem" fetchpriority="high" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/room.css" />
+  </head>
+  <body class="room">
+    <header class="room-back">
+      <a href="index.html">Ra Mour</a>
+    </header>
+
+    <main class="room-main">
+      <h1 class="room-title">The Room</h1>
+
+      <figure class="room-art">
+        <img
+          src="media/room/room.webp"
+          srcset="media/room/room-720.webp 720w, media/room/room.webp 1086w"
+          sizes="(max-width: 40rem) 100vw, 34rem"
+          width="1086"
+          height="1448"
+          fetchpriority="high"
+          alt="Painting seen through a half-open door: a dark room lit deep red, an empty office chair facing a desk with a laptop and a monitor that both show a glowing blue landscape, clothes heaped on the floor."
+        />
+      </figure>
+
+      <div class="room-song">
+        <iframe
+          src="https://open.spotify.com/embed/track/0rdWkO7ncrh1lrJGDmLq9L?utm_source=generator&amp;theme=0"
+          width="100%"
+          height="152"
+          frameborder="0"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          title="Spotify player: the song for this painting"
+        ></iframe>
+      </div>
+    </main>
+  </body>
+</html>
