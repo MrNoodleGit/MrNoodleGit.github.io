@@ -26,3 +26,7 @@ Spiegel im Spiegel. Returned to more than almost any other piece — mirror in t
 
 playlist: https://open.spotify.com/playlist/0Y2tvr6S0WDXgtJYu9OoTc?si=c7881a7cfb5748bc
 One hour of pure, delightful focus. Perfect for a sunny day sitting infront of a large window at a library or coffee shop. This one simply never gets old for me.
+
+---
+
+playlist: https://open.spotify.com/playlist/7o1mP485jg22THseuMJrgp
