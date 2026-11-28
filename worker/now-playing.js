@@ -31,14 +31,14 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:8080",
   "http://127.0.0.1:8123",
   "http://localhost:8123",
-  // Plus que Polyglottes shows the radio in its Musique tab: the live site,
-  // and `npm run dev` on Ra's computer.
+  // Plus que Polyglottes shows the radio in its Musique tab.
   "https://polyglottes.ramour.org",
-  "http://localhost:5173",
 ]);
 
-// Polyglottes' test site and previews on Cloudflare Pages (main.polyglottes.pages.dev, …).
-const ALLOWED_ORIGIN_PATTERN = /^https:\/\/([a-z0-9-]+\.)?polyglottes\.pages\.dev$/;
+// Polyglottes' test site and previews on Cloudflare Pages (main.polyglottes.pages.dev, …),
+// and any local dev server, whatever port it lands on (Vite moves to 5174, 5175… when 5173 is busy).
+const ALLOWED_ORIGIN_PATTERN =
+  /^(https:\/\/([a-z0-9-]+\.)?polyglottes\.pages\.dev|http:\/\/(localhost|127\.0\.0\.1):\d{2,5})$/;
 
 // How long the edge holds an answer. The page polls every 25s; this keeps a
 // burst of visitors from turning into a burst of Spotify calls.
