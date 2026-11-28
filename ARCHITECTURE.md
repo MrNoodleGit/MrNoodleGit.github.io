@@ -237,7 +237,7 @@ All scripts are plain files that share the global scope, so **load order matters
 - **Runtime:** Cloudflare Worker (`now-playing.js`), config in `wrangler.toml`; deployed by hand with `cd worker && npx wrangler deploy --config wrangler.toml` (a change there is not live until redeployed). The `--config` flag is required: Wrangler otherwise uses the repo root's `wrangler.jsonc` and deploys the website as `ramour-site` instead.
 - **Secrets (names only; set with `wrangler secret put`):** `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, `HISTORY_TOKEN`. One-time token minting: `scripts/spotify-auth.mjs`. Spotify scopes are read-only (currently playing, recently played).
 - **Storage:** one KV namespace (`HISTORY`) holding the daily history and `last-live`.
-- **Access control:** answers only GET/OPTIONS; CORS allowlist `ALLOWED_ORIGINS` (ramour.org, www, the GitHub Pages address, and two localhost ports). **Any new site address, including a Cloudflare test address, must be added there and redeployed, and added to `connect-src` in the page CSP, or the radio will be blocked.** `/history` returns a plain 404 without the token (constant-time comparison).
+- **Access control:** answers only GET/OPTIONS; CORS allowlist `ALLOWED_ORIGINS` (ramour.org, www, the GitHub Pages address, two localhost ports, and for Plus que Polyglottes: polyglottes.ramour.org, localhost:5173, plus `ALLOWED_ORIGIN_PATTERN` for its `*.polyglottes.pages.dev` test and preview sites). **Any new site address, including a Cloudflare test address, must be added there and redeployed, and added to `connect-src` in the page CSP, or the radio will be blocked.** `/history` returns a plain 404 without the token (constant-time comparison).
 - **Failure behavior:** Spotify errors return 502 and the page simply hides the band.
 - Full setup and privacy notes: `worker/README.md`.
 
@@ -332,6 +332,7 @@ All scripts are plain files that share the global scope, so **load order matters
 | 2026-10 | Prepared, but did not start, a Cloudflare move | Real headers and caching; waits on an owner decision |
 | 2026-10 | Radio sends Spotify's 640 px cover; the saved "last played" entry is rewritten when its cover changes | Larger cover art stays sharp. The first version kept serving the old 300 px cover for a saved song until a different song played (needs a Worker redeploy) |
 | 2026-10 | `scripts/package.json` `overrides` pin `tmp` 0.2.7 and `uuid` 11.1.1 | Clears Dependabot alerts in the dev-only Lighthouse CI tool (`@lhci/cli` 0.15.1 is the latest and still ships old versions). Remove when it updates. `extract-zip` and `sprintf-js` have no patched release; alerts dismissed as unused |
+| 2026-11 | Radio Worker also answers Plus que Polyglottes (Ra's app with their French tutor) | Its Musique tab shows the radio in its own style; needs a Worker redeploy |
 
 ---
 

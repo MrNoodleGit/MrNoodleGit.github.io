@@ -31,7 +31,14 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:8080",
   "http://127.0.0.1:8123",
   "http://localhost:8123",
+  // Plus que Polyglottes shows the radio in its Musique tab: the live site,
+  // and `npm run dev` on Ra's computer.
+  "https://polyglottes.ramour.org",
+  "http://localhost:5173",
 ]);
+
+// Polyglottes' test site and previews on Cloudflare Pages (main.polyglottes.pages.dev, …).
+const ALLOWED_ORIGIN_PATTERN = /^https:\/\/([a-z0-9-]+\.)?polyglottes\.pages\.dev$/;
 
 // How long the edge holds an answer. The page polls every 25s; this keeps a
 // burst of visitors from turning into a burst of Spotify calls.
@@ -267,7 +274,7 @@ async function handleHistory(request, env) {
 
 function corsHeaders(origin) {
   const headers = { Vary: "Origin" };
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  if (origin && (ALLOWED_ORIGINS.has(origin) || ALLOWED_ORIGIN_PATTERN.test(origin))) {
     headers["Access-Control-Allow-Origin"] = origin;
   }
   return headers;
