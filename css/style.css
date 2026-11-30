@@ -684,13 +684,23 @@ a.essays__item-inner:hover .essays__title { color: var(--zima); }
   cursor: pointer;
   opacity: 0.8;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.3s, transform 0.3s;
+  /* a soft shadow makes each patch read as a raised object you can press */
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.55));
+  transition: opacity 0.3s, transform 0.3s, filter 0.3s;
 }
 
 .patch:hover,
 .patch[aria-pressed="true"] {
   opacity: 1;
   transform: translateY(-2px);
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.6));
+}
+
+/* pressing sinks the patch into the page */
+.patch:active {
+  transform: translateY(1px) scale(0.97);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5));
+  transition-duration: 0.08s;
 }
 
 .patch:focus-visible {
@@ -795,6 +805,7 @@ a.essays__item-inner:hover .essays__title { color: var(--zima); }
   .ray, .bubble, .hero__scrollcue::after { animation: none; }
   .lifeframe.is-paused .lifeframe__play::after { animation: none; }
   .lifeframe__slide { transition: none; }
+  .patch { transition: none; }
   .bubble { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
