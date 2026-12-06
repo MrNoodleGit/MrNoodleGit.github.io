@@ -4,10 +4,10 @@
   "description": "Tools for the scripts in this folder and the GitHub workflows. The site itself has no build step.",
   "type": "module",
   "dependencies": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@lhci/cli": "0.15.1"
+    "@lhci/cli": "0.16.1"
   },
   "overrides": {
     "tmp": "0.2.7",
